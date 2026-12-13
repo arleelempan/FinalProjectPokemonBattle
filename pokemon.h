@@ -74,5 +74,16 @@ void initialize(Type *Types, Move **Moves, int *moveCount, Pokemon **Pokemons, i
 /* game.c */
 int calculateDistance(Position a, Position b);
 void printBoard(Player *Player1, Player *Player2);
+int readInt(void);
+void addToSummary(char *summary, char *text);
+float getEffect(Type *attackType, Type *defendType);
+int countAlive(Player *player, int skipIndex);
+int nextAlive(Player *player);
+int chooseAction(Player *player);
+int chooseMove(Player *player);
+int chooseSwitch(Player *player);
+Position chooseTarget(Player *player, Player *opponent);
+void applyDamage(Player *attacker, Player *defender, int moveNumber, char *summary);
+void playRound(Player *Player1, Player *Player2, RoundLog *roundLog, int roundNumber);
 
 #endif
