@@ -59,4 +59,8 @@ typedef struct {
     char summary[200];
 } RoundLog;
 
+/* init.c */
+int findType(Type *Types, char *name);
+void initializeTypes(Type *Types);
+
 #endif
