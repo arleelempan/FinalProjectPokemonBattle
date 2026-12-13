@@ -1,9 +1,6 @@
 # FinalProjectPokemonBattle
-It is final project for Computer Prograrmming III in 1/2026-2027
 
-# FinalProjectPokemonBattle
-
-Computer Programming III Final Project - Ali - 2026-2027
+Computer Programming III Final Project - arleelempan - 2026-2027
 
 A text based Pokemon battle on a 10x10 board, written in C.
 
