@@ -66,5 +66,7 @@ int findType(Type *Types, char *name);
 void initializeTypes(Type *Types);
 int countLines(FILE *fp);
 void initializeMoves(Move **Moves, int *moveCount, Type *Types);
+void makeNoneType(Type *noneType, Type *Types);
+void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type *Types, Move *Moves, int moveCount);
 
 #endif

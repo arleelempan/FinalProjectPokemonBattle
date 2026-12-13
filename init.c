@@ -119,3 +119,99 @@ void initializeMoves(Move **Moves, int *moveCount, Type *Types)
 
     fclose(fp);
 }
+
+/* makes the "None" type for Pokemons that have only one type */
+void makeNoneType(Type *noneType, Type *Types)
+{
+    int j;
+
+    strcpy(noneType->name, "None");
+    for (j = 0; j < TYPE_COUNT; j++) {
+        strcpy(noneType->effects[j].atkName, "None");
+        strcpy(noneType->effects[j].defName, Types[j].name);
+        noneType->effects[j].multiplier = 1;
+    }
+    strcpy(noneType->effects[18].atkName, "None");
+    strcpy(noneType->effects[18].defName, "None");
+    noneType->effects[18].multiplier = 1;
+}
+
+void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type *Types, Move *Moves, int moveCount)
+{
+    FILE *fp;
+    Pokemon *p;
+    Type noneType;
+    char type1[20], type2[20];
+    int i, j, k, index1, index2, duplicate;
+    int chosen[4];
+
+    makeNoneType(&noneType, Types);
+
+    fp = fopen("pokemon.txt", "r");
+    if (fp == NULL) {
+        printf("Error: pokemon.txt could not be opened!\n");
+        exit(1);
+    }
+
+    *pokemonCount = countLines(fp);
+
+    *Pokemons = (Pokemon *)malloc(*pokemonCount * sizeof(Pokemon));
+    if (*Pokemons == NULL) {
+        printf("Error: not enough memory for Pokemons!\n");
+        fclose(fp);
+        exit(1);
+    }
+
+    for (i = 0; i < *pokemonCount; i++) {
+        p = &(*Pokemons)[i];
+
+        if (fscanf(fp, "%s %s %s %d %d %d %d %d %d", p->name, type1, type2, &p->maxHP,
+                   &p->attack, &p->defense, &p->spAtk, &p->spDef, &p->speed) != 9) {
+            printf("Error: pokemon.txt has wrong format!\n");
+            fclose(fp);
+            free(*Pokemons);
+            exit(1);
+        }
+        p->currentHP = p->maxHP;
+
+        index1 = findType(Types, type1);
+        if (index1 == -1) {
+            printf("Error: unknown type %s in pokemon.txt\n", type1);
+            fclose(fp);
+            free(*Pokemons);
+            exit(1);
+        }
+        p->types[0] = Types[index1];
+
+        /* "-" means there is no second type */
+        if (strcmp(type2, "-") == 0) {
+            p->types[1] = noneType;
+        } else {
+            index2 = findType(Types, type2);
+            if (index2 == -1) {
+                printf("Error: unknown type %s in pokemon.txt\n", type2);
+                fclose(fp);
+                free(*Pokemons);
+                exit(1);
+            }
+            p->types[1] = Types[index2];
+        }
+
+        /* choose 4 different random moves */
+        for (j = 0; j < 4; j++) {
+            do {
+                chosen[j] = rand() % moveCount;
+                duplicate = 0;
+                for (k = 0; k < j; k++) {
+                    if (chosen[k] == chosen[j]) {
+                        duplicate = 1;
+                    }
+                }
+            } while (duplicate == 1);
+
+            p->moves[j] = Moves[chosen[j]];
+        }
+    }
+
+    fclose(fp);
+}
