@@ -13,6 +13,7 @@ int main(void)
     Player Player2;
 
     initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
+    printBoard(&Player1, &Player2);
 
     free(Moves);
     free(Pokemons);

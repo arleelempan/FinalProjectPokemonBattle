@@ -71,4 +71,8 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type *Types, Move
 void initializePlayer(Player *player, char *name, Pokemon *Pokemons, int pokemonCount, int x, int y);
 void initialize(Type *Types, Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2);
 
+/* game.c */
+int calculateDistance(Position a, Position b);
+void printBoard(Player *Player1, Player *Player2);
+
 #endif
