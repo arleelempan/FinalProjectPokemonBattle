@@ -255,3 +255,10 @@ void initialize(Type *Types, Move **Moves, int *moveCount, Pokemon **Pokemons, i
     initializePlayer(Player1, "Player1", *Pokemons, *pokemonCount, 0, 4);
     initializePlayer(Player2, "Player2", *Pokemons, *pokemonCount, 9, 4);
 }
+
+/* releases the arrays allocated in initializeMoves and initializePokemons */
+void freeMemory(Move *Moves, Pokemon *Pokemons)
+{
+    free(Moves);
+    free(Pokemons);
+}

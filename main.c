@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "pokemon.h"
 
 int main(void)
@@ -14,8 +13,7 @@ int main(void)
 
     initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
     game(&Player1, &Player2);
+    freeMemory(Moves, Pokemons);
 
-    free(Moves);
-    free(Pokemons);
     return 0;
 }
