@@ -68,5 +68,7 @@ int countLines(FILE *fp);
 void initializeMoves(Move **Moves, int *moveCount, Type *Types);
 void makeNoneType(Type *noneType, Type *Types);
 void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type *Types, Move *Moves, int moveCount);
+void initializePlayer(Player *player, char *name, Pokemon *Pokemons, int pokemonCount, int x, int y);
+void initialize(Type *Types, Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2);
 
 #endif

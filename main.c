@@ -9,10 +9,10 @@ int main(void)
     int moveCount = 0;
     Pokemon *Pokemons = NULL;
     int pokemonCount = 0;
+    Player Player1;
+    Player Player2;
 
-    initializeTypes(Types);
-    initializeMoves(&Moves, &moveCount, Types);
-    initializePokemons(&Pokemons, &pokemonCount, Types, Moves, moveCount);
+    initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
 
     free(Moves);
     free(Pokemons);

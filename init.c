@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "pokemon.h"
 
 /* returns index of the type with this name in Types, -1 if not found */
@@ -214,4 +215,43 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type *Types, Move
     }
 
     fclose(fp);
+}
+
+/* gives 6 different random Pokemons to a player and puts it on the board */
+void initializePlayer(Player *player, char *name, Pokemon *Pokemons, int pokemonCount, int x, int y)
+{
+    int chosen[6];
+    int i, k, duplicate;
+
+    strcpy(player->name, name);
+
+    for (i = 0; i < 6; i++) {
+        do {
+            chosen[i] = rand() % pokemonCount;
+            duplicate = 0;
+            for (k = 0; k < i; k++) {
+                if (chosen[k] == chosen[i]) {
+                    duplicate = 1;
+                }
+            }
+        } while (duplicate == 1);
+
+        player->Pokemons[i] = Pokemons[chosen[i]];
+    }
+
+    player->currentIndex = 1;
+    player->position.x = x;
+    player->position.y = y;
+}
+
+void initialize(Type *Types, Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2)
+{
+    srand(time(NULL));
+
+    initializeTypes(Types);
+    initializeMoves(Moves, moveCount, Types);
+    initializePokemons(Pokemons, pokemonCount, Types, *Moves, *moveCount);
+
+    initializePlayer(Player1, "Player1", *Pokemons, *pokemonCount, 0, 4);
+    initializePlayer(Player2, "Player2", *Pokemons, *pokemonCount, 9, 4);
 }
