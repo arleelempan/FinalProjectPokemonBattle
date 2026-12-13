@@ -1,6 +1,8 @@
 #ifndef POKEMON_H
 #define POKEMON_H
 
+#include <stdio.h>
+
 #define TYPE_COUNT 18
 #define BOARD_SIZE 10
 
@@ -62,5 +64,7 @@ typedef struct {
 /* init.c */
 int findType(Type *Types, char *name);
 void initializeTypes(Type *Types);
+int countLines(FILE *fp);
+void initializeMoves(Move **Moves, int *moveCount, Type *Types);
 
 #endif
