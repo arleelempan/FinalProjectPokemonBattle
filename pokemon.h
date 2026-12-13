@@ -85,5 +85,6 @@ int chooseSwitch(Player *player);
 Position chooseTarget(Player *player, Player *opponent);
 void applyDamage(Player *attacker, Player *defender, int moveNumber, char *summary);
 void playRound(Player *Player1, Player *Player2, RoundLog *roundLog, int roundNumber);
+void game(Player *Player1, Player *Player2);
 
 #endif

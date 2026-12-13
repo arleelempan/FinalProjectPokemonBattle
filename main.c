@@ -11,11 +11,9 @@ int main(void)
     int pokemonCount = 0;
     Player Player1;
     Player Player2;
-    RoundLog roundLog;
 
     initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
-    playRound(&Player1, &Player2, &roundLog, 1);
-    printf("Round %d: %s\n", roundLog.roundNumber, roundLog.summary);
+    game(&Player1, &Player2);
 
     free(Moves);
     free(Pokemons);

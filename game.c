@@ -388,3 +388,40 @@ void playRound(Player *Player1, Player *Player2, RoundLog *roundLog, int roundNu
 
     roundLog->roundNumber = roundNumber;
 }
+
+void game(Player *Player1, Player *Player2)
+{
+    RoundLog *history = NULL;
+    RoundLog *temp;
+    int roundCount = 0;
+    int i;
+
+    /* game goes on while both players have an alive Pokemon */
+    while (countAlive(Player1, 0) > 0 && countAlive(Player2, 0) > 0) {
+        /* make the history array one element bigger */
+        temp = (RoundLog *)realloc(history, (roundCount + 1) * sizeof(RoundLog));
+        if (temp == NULL) {
+            printf("Error: not enough memory for battle history!\n");
+            free(history);
+            exit(1);
+        }
+        history = temp;
+
+        playRound(Player1, Player2, &history[roundCount], roundCount + 1);
+        roundCount++;
+    }
+
+    printf("\n========== GAME OVER ==========\n");
+    if (countAlive(Player1, 0) > 0) {
+        printf("Winner: %s!\n", Player1->name);
+    } else {
+        printf("Winner: %s!\n", Player2->name);
+    }
+
+    printf("\n---------- Battle History ----------\n");
+    for (i = 0; i < roundCount; i++) {
+        printf("Round %d: %s\n", history[i].roundNumber, history[i].summary);
+    }
+
+    free(history);
+}
