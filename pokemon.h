@@ -1,0 +1,62 @@
+#ifndef POKEMON_H
+#define POKEMON_H
+
+#define TYPE_COUNT 18
+#define BOARD_SIZE 10
+
+/* one row of the type chart: how strong atkName is against defName */
+typedef struct {
+    char atkName[20];
+    char defName[20];
+    float multiplier;
+} TypeEffect;
+
+typedef struct {
+    char name[20];
+    TypeEffect effects[19];   /* 18 from file + None */
+} Type;
+
+typedef enum {
+    PHYSICAL,
+    SPECIAL
+} Category;
+
+typedef struct {
+    char name[30];
+    Type type;
+    Category category;
+    float power;
+    int range;
+} Move;
+
+typedef struct {
+    int x;   /* column */
+    int y;   /* row */
+} Position;
+
+typedef struct {
+    char name[30];
+    Type types[2];
+    int maxHP;
+    int currentHP;
+    int attack;
+    int defense;
+    int spAtk;
+    int spDef;
+    int speed;
+    Move moves[4];
+} Pokemon;
+
+typedef struct {
+    char name[30];
+    Pokemon Pokemons[6];
+    int currentIndex;   /* 1..6 */
+    Position position;
+} Player;
+
+typedef struct {
+    int roundNumber;
+    char summary[200];
+} RoundLog;
+
+#endif
